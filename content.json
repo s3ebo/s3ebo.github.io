@@ -6,16 +6,16 @@
     "youtubeUrl": "https://youtube.com/@imma_kitty",
     "avatarSrc": "avatar.png",
     "status": {
-      "ar": "في حالة Yapping مستمر",
-      "en": "In a constant Yapping state"
+      "ar": "احب موقعي يمي",
+      "en": "II like my website yummy"
     },
     "bio": {
       "ar": "مستخدم إنترنت، مبرمج وتقني مهتم بلينكس، وyapper كبير. أحب العربية ولهجاتها، أتابع يوتيوب يومياً منذ الصغر، وأحب التفاعل مع الناس.",
       "en": "Internet dweller, programmer & Linux nerd, and a certified yapper. Into Arabic & its dialects, daily YouTube since childhood, and chatting with people."
     },
     "meowBubbles": {
-      "ar": ["Meow! 🐾", "مواء تقني ✨", "لا تقاطعني أنا أعمل yap 🎀"],
-      "en": ["Meow! 🐾", "Kernel meow ✨", "Currently yapping, hold on 🎀"]
+      "ar": ["Meow! 🐾", "مياو!", "ممكن تسولف معاي 🎀"],
+      "en": ["Meow! 🐾", "Meow ✨", "Can you talk to me🎀"]
     }
   },
   "setup": {
