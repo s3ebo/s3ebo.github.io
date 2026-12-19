@@ -34,9 +34,22 @@
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
+      cursor: crosshair;
     }
 
-    /* Raw photocopy grain & scanlines */
+    /* Animated subtle CRT flicker + noise canvas sits behind content */
+    #grain-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 998;
+      opacity: 0.055;
+      mix-blend-mode: screen;
+    }
+
+    /* Scanlines + subtle vignette */
     body::before {
       content: "";
       position: fixed;
@@ -46,18 +59,57 @@
       background:
         repeating-linear-gradient(
           0deg,
-          rgba(255, 255, 255, 0.025) 0px,
-          rgba(255, 255, 255, 0.025) 1px,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 1px,
           transparent 1px,
           transparent 3px
-        );
-      opacity: 0.85;
+        ),
+        radial-gradient(circle at center, transparent 55%, rgba(0, 0, 0, 0.65) 100%);
+      animation: flicker 6s infinite;
+    }
+
+    @keyframes flicker {
+      0%, 96%, 100% { opacity: 0.9; }
+      97% { opacity: 0.72; }
+      98% { opacity: 0.95; }
+      99% { opacity: 0.8; }
+    }
+
+    /* Scrolling ticker bar at top */
+    .marquee {
+      width: 100%;
+      overflow: hidden;
+      border-bottom: 2px solid var(--fg);
+      background: var(--fg);
+      color: var(--bg);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.3rem 0;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      animation: scroll-left 22s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes scroll-left {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
     }
 
     .container {
       max-width: 920px;
       margin: 0 auto;
       padding: 2rem 1.25rem 4rem;
+      position: relative;
+      z-index: 2;
     }
 
     /* Top bar */
@@ -77,6 +129,22 @@
       font-weight: 700;
       color: var(--fg);
       text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--fg);
+      display: inline-block;
+      animation: blink-dot 1.4s steps(2) infinite;
+    }
+
+    @keyframes blink-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.15; }
     }
 
     nav {
@@ -87,14 +155,25 @@
     nav a {
       color: var(--fg);
       text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: all 0.15s steps(2);
+      padding: 0 4px;
+      transition: all 0.12s steps(2);
     }
 
     nav a:hover {
       background: var(--invert-bg);
       color: var(--invert-fg);
-      padding: 0 4px;
+    }
+
+    /* Entrance reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* Hero split */
@@ -110,9 +189,15 @@
       position: relative;
       border: 2px solid var(--fg);
       background: #fff;
-      padding: 0;
       aspect-ratio: 1 / 1;
       overflow: hidden;
+      box-shadow: 8px 8px 0px var(--fg);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .avatar-frame:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 12px 12px 0px #525252;
     }
 
     .avatar-frame img {
@@ -121,12 +206,20 @@
       object-fit: cover;
       display: block;
       filter: grayscale(100%) contrast(165%) brightness(95%);
-      transition: filter 0.2s ease, transform 0.2s ease;
+      transition: filter 0.18s steps(2), transform 0.25s ease;
     }
 
     .avatar-frame:hover img {
-      filter: grayscale(100%) contrast(210%) invert(100%);
-      transform: scale(1.02);
+      filter: grayscale(100%) contrast(220%) invert(100%);
+      transform: scale(1.03);
+      animation: jitter 0.28s steps(3) infinite;
+    }
+
+    @keyframes jitter {
+      0% { transform: scale(1.03) translate(0, 0); }
+      33% { transform: scale(1.03) translate(-2px, 1px); }
+      66% { transform: scale(1.03) translate(2px, -1px); }
+      100% { transform: scale(1.03) translate(0, 0); }
     }
 
     .avatar-tag {
@@ -145,12 +238,75 @@
       text-transform: uppercase;
     }
 
-    .hero-text h1 {
+    /* Glitch Display Name */
+    .glitch {
+      position: relative;
       font-family: var(--display);
-      font-size: clamp(3rem, 7vw, 5.2rem);
+      font-size: clamp(3.2rem, 7.5vw, 5.5rem);
       line-height: 0.9;
       letter-spacing: -0.02em;
       margin-bottom: 1.1rem;
+      display: inline-block;
+    }
+
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      pointer-events: none;
+    }
+
+    .glitch::before {
+      left: 2px;
+      text-shadow: -2px 0 #8a8a8a;
+      clip-path: inset(0 0 60% 0);
+      animation: glitch-top 4s infinite linear alternate-reverse;
+    }
+
+    .glitch::after {
+      left: -2px;
+      text-shadow: 2px 0 #d4d4d4;
+      clip-path: inset(60% 0 0 0);
+      animation: glitch-bottom 3.2s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitch-top {
+      0%, 88%, 100% { transform: translate(0); clip-path: inset(0 0 100% 0); }
+      90% { transform: translate(-3px, -1px); clip-path: inset(10% 0 55% 0); }
+      93% { transform: translate(3px, 1px); clip-path: inset(30% 0 40% 0); }
+      96% { transform: translate(-2px, 0); clip-path: inset(5% 0 70% 0); }
+    }
+
+    @keyframes glitch-bottom {
+      0%, 86%, 100% { transform: translate(0); clip-path: inset(100% 0 0 0); }
+      89% { transform: translate(3px, 1px); clip-path: inset(55% 0 10% 0); }
+      92% { transform: translate(-3px, -1px); clip-path: inset(70% 0 5% 0); }
+      95% { transform: translate(2px, 0); clip-path: inset(45% 0 25% 0); }
+    }
+
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      border: 1px solid var(--fg);
+      padding: 0.3rem 0.65rem;
+      margin-bottom: 1.25rem;
+      min-height: 1.9rem;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 7px;
+      height: 1em;
+      background: var(--fg);
+      margin-left: 4px;
+      animation: blink-dot 0.9s steps(2) infinite;
     }
 
     .hero-text .subtitle {
@@ -160,16 +316,6 @@
       max-width: 50ch;
       border-left: 2px solid var(--fg);
       padding-left: 1rem;
-    }
-
-    .status-line {
-      display: inline-block;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      border: 1px solid var(--fg);
-      padding: 0.3rem 0.65rem;
-      margin-bottom: 1.25rem;
     }
 
     .cta-row {
@@ -190,12 +336,15 @@
       letter-spacing: 0.14em;
       font-family: var(--mono);
       font-weight: 700;
+      transition: transform 0.12s ease, background 0.12s ease, color 0.12s ease;
     }
 
     .btn.primary,
     .btn:hover {
       background: var(--invert-bg);
       color: var(--invert-fg);
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 #525252;
     }
 
     .btn.primary:hover {
@@ -228,6 +377,38 @@
       color: var(--dim);
     }
 
+    /* Equalizer bars */
+    .eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      margin-left: 0.6rem;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .track-list li:hover .eq,
+    .track-list li.playing .eq {
+      opacity: 1;
+    }
+
+    .eq i {
+      display: block;
+      width: 2px;
+      background: currentColor;
+      height: 4px;
+      animation: eq-bounce 0.7s infinite ease-in-out alternate;
+    }
+
+    .eq i:nth-child(2) { animation-delay: 0.2s; animation-duration: 0.55s; }
+    .eq i:nth-child(3) { animation-delay: 0.4s; animation-duration: 0.8s; }
+
+    @keyframes eq-bounce {
+      from { height: 2px; }
+      to { height: 12px; }
+    }
+
     /* Music List */
     .track-list {
       list-style: none;
@@ -238,10 +419,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.85rem 1.1rem;
+      padding: 0.9rem 1.1rem;
       border-bottom: 1px solid var(--border);
       font-size: 0.88rem;
       gap: 1rem;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, padding-left 0.18s ease;
     }
 
     .track-list li:last-child {
@@ -249,7 +432,26 @@
     }
 
     .track-list li:hover {
-      background: #0d0d0d;
+      background: #141414;
+      padding-left: 1.5rem;
+    }
+
+    .track-list li.playing {
+      background: var(--invert-bg);
+      color: var(--invert-fg);
+      padding-left: 1.5rem;
+      font-weight: 700;
+    }
+
+    .track-list li.playing .track-num,
+    .track-list li.playing .track-artist {
+      color: var(--invert-fg);
+      opacity: 0.8;
+    }
+
+    .track-left {
+      display: flex;
+      align-items: center;
     }
 
     .track-num {
@@ -286,7 +488,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.9rem 1.1rem;
+      padding: 0.95rem 1.1rem;
       background: transparent;
       border: none;
       color: var(--fg);
@@ -297,12 +499,14 @@
       letter-spacing: 0.1em;
       cursor: pointer;
       text-align: left;
+      transition: all 0.15s ease;
     }
 
     .links-list a:hover,
     .links-list button:hover {
       background: var(--invert-bg);
       color: var(--invert-fg);
+      padding-left: 1.55rem;
     }
 
     .links-list span.meta {
@@ -345,9 +549,17 @@
   </style>
 </head>
 <body>
+  <canvas id="grain-canvas"></canvas>
+
+  <div class="marquee">
+    <div class="marquee-track">
+       // S3EB // LINUX // YAPPING // CODE // TIRED.JPG // NO TRACKERS // S3EB // LINUX // YAPPING // CODE // TIRED.JPG // NO TRACKERS // S3EB // LINUX // YAPPING // CODE // TIRED.JPG // NO TRACKERS // S3EB // LINUX // YAPPING // CODE // TIRED.JPG // NO TRACKERS
+    </div>
+  </div>
+
   <div class="container">
     <header>
-      <a href="#" class="brand">s3eb // 00</a>
+      <a href="#" class="brand"><span class="pulse-dot"></span>s3eb // 00</a>
       <nav>
         <a href="#music">Music</a>
         <a href="#links">Links</a>
@@ -355,7 +567,7 @@
     </header>
 
     <main>
-      <section class="hero" style="border-top: none; padding-top: 0;">
+      <section class="hero reveal" style="border-top: none; padding-top: 0;">
         <div class="avatar-frame">
           <img src="tired.jpg" alt="s3eb" />
           <div class="avatar-tag">
@@ -365,8 +577,10 @@
         </div>
 
         <div class="hero-text">
-          <div class="status-line">user@linux:~$ ./yap.sh</div>
-          <h1>s3eb</h1>
+          <div class="status-line">
+            <span id="typed-status"></span><span class="cursor"></span>
+          </div>
+          <h1 class="glitch" data-text="s3eb">s3eb</h1>
           <p class="subtitle">
             Living in the terminal, writing code for the fun of it, and permanently ready to yap about whatever just broke or caught my interest.
           </p>
@@ -377,32 +591,56 @@
         </div>
       </section>
 
-      <section id="music">
+      <section id="music" class="reveal">
         <div class="section-head">
           <h2>01 // Music</h2>
-          <span>ON ROTATION</span>
+          <span id="now-playing-label">CLICK A TRACK</span>
         </div>
-        <ul class="track-list">
+        <ul class="track-list" id="track-list">
           <li>
-            <span><span class="track-num">01</span>Track Title Here</span>
-            <span class="track-artist">Artist Name</span>
+            <div class="track-left">
+              <span class="track-num">01</span>
+              <span>Strangers</span>
+              <span class="eq"><i></i><i></i><i></i></span>
+            </div>
+            <span class="track-artist">proderics</span>
           </li>
           <li>
-            <span><span class="track-num">02</span>Track Title Here</span>
-            <span class="track-artist">Artist Name</span>
+            <div class="track-left">
+              <span class="track-num">02</span>
+              <span>Alive Inside</span>
+              <span class="eq"><i></i><i></i><i></i></span>
+            </div>
+            <span class="track-artist">TWD: S1</span>
           </li>
           <li>
-            <span><span class="track-num">03</span>Track Title Here</span>
-            <span class="track-artist">Artist Name</span>
+            <div class="track-left">
+              <span class="track-num">03</span>
+              <span>Not Allowed</span>
+              <span class="eq"><i></i><i></i><i></i></span>
+            </div>
+            <span class="track-artist">TV Girl</span>
           </li>
           <li>
-            <span><span class="track-num">04</span>Track Title Here</span>
-            <span class="track-artist">Artist Name</span>
+            <div class="track-left">
+              <span class="track-num">04</span>
+              <span>Imposter Syndrome</span>
+              <span class="eq"><i></i><i></i><i></i></span>
+            </div>
+            <span class="track-artist">Sydney Gish</span>
+          </li>
+          <li>
+            <div class="track-left">
+              <span class="track-num">05</span>
+              <span>Abdo</span>
+              <span class="eq"><i></i><i></i><i></i></span>
+            </div>
+            <span class="track-artist">Mashrou' Leila</span>
           </li>
         </ul>
       </section>
 
-      <section id="links">
+      <section id="links" class="reveal">
         <div class="section-head">
           <h2>02 // Links</h2>
           <span>WHERE TO FIND ME</span>
@@ -439,9 +677,78 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
+    // Scroll reveal animation
+    const reveals = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    reveals.forEach((el) => observer.observe(el));
+
+    // Typewriter status line loop
+    const statusMessages = [
+      "user@linux:~$ ./yap.sh",
+      "user@linux:~$ sudo rm -rf /sleep",
+      "user@linux:~$ cat /dev/urandom | head",
+      "user@linux:~$ uptime: too long"
+    ];
+    const typedEl = document.getElementById("typed-status");
+    let msgIdx = 0;
+    let charIdx = 0;
+    let deleting = false;
+
+    function typeLoop() {
+      const current = statusMessages[msgIdx];
+      if (!deleting) {
+        typedEl.textContent = current.slice(0, charIdx + 1);
+        charIdx++;
+        if (charIdx === current.length) {
+          deleting = true;
+          setTimeout(typeLoop, 2200);
+          return;
+        }
+        setTimeout(typeLoop, 55);
+      } else {
+        typedEl.textContent = current.slice(0, charIdx - 1);
+        charIdx--;
+        if (charIdx === 0) {
+          deleting = false;
+          msgIdx = (msgIdx + 1) % statusMessages.length;
+          setTimeout(typeLoop, 350);
+          return;
+        }
+        setTimeout(typeLoop, 30);
+      }
+    }
+    typeLoop();
+
+    // Interactive track selection + equalizer
+    const tracks = document.querySelectorAll("#track-list li");
+    const nowPlayingLabel = document.getElementById("now-playing-label");
+    tracks.forEach((track) => {
+      track.addEventListener("click", () => {
+        const wasPlaying = track.classList.contains("playing");
+        tracks.forEach((t) => t.classList.remove("playing"));
+        if (!wasPlaying) {
+          track.classList.add("playing");
+          const title = track.querySelector(".track-left span:nth-child(2)").textContent;
+          const artist = track.querySelector(".track-artist").textContent;
+          nowPlayingLabel.textContent = "SELECTED: " + title + " — " + artist;
+        } else {
+          nowPlayingLabel.textContent = "CLICK A TRACK";
+        }
+      });
+    });
+
+    // Copy Discord handle
     const discordBtn = document.getElementById("copy-discord");
     const discordMeta = document.getElementById("discord-meta");
-
     discordBtn.addEventListener("click", async () => {
       const handle = discordBtn.dataset.handle;
       try {
@@ -454,6 +761,32 @@
         discordMeta.textContent = "@" + handle;
       }
     });
+
+    // Lightweight live film grain canvas
+    const canvas = document.getElementById("grain-canvas");
+    const ctx = canvas.getContext("2d");
+    function resizeCanvas() {
+      canvas.width = window.innerWidth / 3;
+      canvas.height = window.innerHeight / 3;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    function drawNoise() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const img = ctx.createImageData(w, h);
+      const data = img.data;
+      for (let i = 0; i < data.length; i += 4) {
+        const v = Math.random() > 0.5 ? 255 : 0;
+        data[i] = v;
+        data[i + 1] = v;
+        data[i + 2] = v;
+        data[i + 3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+    }
+    setInterval(drawNoise, 110);
   </script>
 </body>
 </html>
