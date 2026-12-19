@@ -23,15 +23,15 @@ html{scroll-behavior:smooth;scroll-padding-top:88px;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--display);overflow-x:hidden}
 ::selection{background:var(--fg);color:var(--bg)}
 body::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.22;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size:170px 170px;
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.24;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;
 }
 body::after{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:89;
   background:
-    repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px),
-    radial-gradient(circle at center,transparent 42%,rgba(0,0,0,.78) 100%);
+    repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px),
+    radial-gradient(circle at center,transparent 38%,rgba(0,0,0,.82) 100%);
 }
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;color:inherit}
@@ -44,8 +44,8 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--fg);outline-offset:
   background:rgba(5,5,5,.94);z-index:50;
 }
 .logo{font:700 1.15rem var(--mono);display:flex;align-items:center;gap:9px}
-.logo::before{content:"";width:8px;height:8px;background:var(--fg);animation:pulse 2.2s steps(1) infinite}
-@keyframes pulse{50%{opacity:.1}}
+.logo::before{content:"";width:8px;height:8px;background:var(--fg);animation:pulse 1.9s steps(1) infinite}
+@keyframes pulse{50%{opacity:.08}}
 .nav-mid{display:flex;gap:22px;font:400 .72rem var(--mono);text-transform:uppercase;color:var(--muted)}
 .nav-mid a:hover{color:var(--fg);text-decoration:line-through}
 .nav-right{display:flex;gap:8px}
@@ -63,9 +63,10 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1px var(--fg);font-s
 .intro{max-width:500px;font:400 .96rem/1.9 var(--mono);margin:24px 0 26px;color:#c2c2bc}
 .bubbles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
 .bubble{
-  border:1px dashed var(--line);background:var(--panel);padding:6px 11px;
-  font:400 .72rem var(--mono);color:var(--muted);
+  border:1px solid var(--line);background:var(--panel);padding:6px 11px;
+  font:400 .72rem var(--mono);color:#9f9f98;
 }
+.bubble::before{content:"// ";color:var(--muted)}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
 .button{
   display:inline-flex;align-items:center;gap:12px;padding:12px 17px;
@@ -83,7 +84,7 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1px var(--fg);font-s
 }
 .avatar-frame img{
   width:100%;aspect-ratio:1/1;object-fit:cover;display:block;
-  filter:grayscale(100%) contrast(1.45) brightness(.92);
+  filter:grayscale(100%) contrast(1.55) brightness(.88);
 }
 .avatar-fallback{
   display:none;aspect-ratio:1/1;place-items:center;border:1px solid var(--line);
@@ -130,7 +131,7 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1px var(--fg);font-s
 .play:hover,.play.playing{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .player{display:none;aspect-ratio:16/9;max-width:580px;margin:10px 0 8px 58px;border:1px solid var(--line)}
 .player.active{display:block}
-.player iframe{width:100%;height:100%;border:0;filter:grayscale(100%) contrast(1.2)}
+.player iframe{width:100%;height:100%;border:0;filter:grayscale(100%) contrast(1.25)}
 
 .contact-section{padding-bottom:92px}
 .contact-panel{
@@ -194,12 +195,12 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1px var(--fg);font-s
 <main id="top">
   <section class="wrap hero">
     <div class="hero-copy">
-      <div class="eyebrow" id="statusText">II like my website yummy</div>
+      <div class="eyebrow" id="statusText">still awake in the static</div>
       <h1 id="heroHeading">s3eb<span>/ سعيب</span></h1>
       <div class="hero-meta">
         <span id="handleText">@imma_kitty</span>
         <span>•</span>
-        <span data-en="ACTIVE" data-ar="نشط">ACTIVE</span>
+        <span data-en="SIGNAL OPEN" data-ar="الإشارة مفتوحة">SIGNAL OPEN</span>
       </div>
       <p class="intro" id="bioText"></p>
       <div class="bubbles" id="bubbles"></div>
@@ -215,7 +216,7 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1px var(--fg);font-s
         <div class="avatar-fallback" id="avatarFallback">kitty.png NOT FOUND</div>
         <figcaption class="avatar-caption">
           <span>kitty.png</span>
-          <span id="captionStatus">II like my website yummy</span>
+          <span id="captionStatus">still awake in the static</span>
         </figcaption>
       </figure>
     </div>
@@ -253,17 +254,17 @@ h1 span{display:block;color:transparent;-webkit-text-stroke:1px var(--fg);font-s
     <div class="section-top">
       <div class="section-index">02 / 03</div>
       <h2 class="section-title" data-en="LOG" data-ar="السجل">LOG</h2>
-      <p class="section-desc" data-en="Love / Hate" data-ar="أحب / أكره">Love / Hate</p>
+      <p class="section-desc" data-en="Retention / Rejection" data-ar="الاحتفاظ / الرفض">Retention / Rejection</p>
     </div>
     <div class="places-grid">
       <article class="place love">
-        <div class="place-label"><span data-en="LOVE" data-ar="أحب">LOVE</span><span>+</span></div>
-        <h3 data-en="Love" data-ar="أحب">Love</h3>
+        <div class="place-label"><span data-en="RETAINED" data-ar="مُبْقَى">RETAINED</span><span>+</span></div>
+        <h3 data-en="Active nodes" data-ar="عُقَد نشطة">Active nodes</h3>
         <div class="place-list" id="loveList"></div>
       </article>
       <article class="place nope">
-        <div class="place-label"><span data-en="HATE" data-ar="أكره">HATE</span><span>−</span></div>
-        <h3 data-en="Hate" data-ar="أكره">Hate</h3>
+        <div class="place-label"><span data-en="REJECTED" data-ar="مَرْفُوض">REJECTED</span><span>−</span></div>
+        <h3 data-en="Dead weight" data-ar="ثقل ميت">Dead weight</h3>
         <div class="place-list" id="hateList"></div>
         <p class="place-note" id="hateNote"></p>
       </article>
@@ -311,14 +312,17 @@ const PROFILE = {
     "discordUrl": "https://discord.com/users/imma_kitty",
     "youtubeUrl": "https://youtube.com/@imma_kitty",
     "avatarSrc": "kitty.png",
-    "status": { "ar": "احب موقعي يمي", "en": "II like my website yummy" },
+    "status": {
+      "ar": "لا أزال مستيقظاً في الضجيج",
+      "en": "still awake in the static"
+    },
     "bio": {
-      "ar": "مستخدم إنترنت، مبرمج وتقني مهتم بلينكس، وyapper كبير. أحب العربية ولهجاتها، أتابع يوتيوب يومياً منذ الصغر، وأحب التفاعل مع الناس.",
-      "en": "Internet dweller, programmer & Linux nerd, and a certified yapper. Into Arabic & its dialects, daily YouTube since childhood, and chatting with people."
+      "ar": "مُلازِم للشبكة، مبرمج ومهتم بلينكس، وكثير الثرثرة. منشغل بالعربية ولهجاتها، أستهلك يوتيوب يومياً منذ الصغر، وأحادث البشر.",
+      "en": "Network fixture, programmer, Linux obsessive, chronic talker. Fixated on Arabic and its dialects, daily YouTube since childhood, talking to strangers."
     },
     "meowBubbles": {
-      "ar": ["ثباحو", "مياو!", "ممكن تسولف معاي "],
-      "en": ["Meow! ", "Hi ", "Can you talk to me"]
+      "ar": ["صباح متأخر", "أثر صوتي", "تكلّم إن شئت"],
+      "en": ["late morning", "audio artifact", "speak if you want"]
     }
   },
   "setup": {
@@ -331,11 +335,17 @@ const PROFILE = {
     ]
   },
   "places": {
-    "love": { "ar": ["ديسكورد", "ريديت", "يوتيوب", "روبلوكس"], "en": ["Discord", "Reddit", "YouTube", "Roblox"] },
-    "hate": { "ar": ["ويندوز", "كروم"], "en": ["Windows", "Chrome"] },
+    "love": {
+      "ar": ["ديسكورد", "ريديت", "يوتيوب", "روبلوكس"],
+      "en": ["Discord", "Reddit", "YouTube", "Roblox"]
+    },
+    "hate": {
+      "ar": ["ويندوز", "كروم"],
+      "en": ["Windows", "Chrome"]
+    },
     "hateNote": {
-      "ar": "صراحةً مدري وش أكره زيادة، لما أكره أماكن أكثر بكتبها :D",
-      "en": "Honestly not sure what else I hate yet, once I hate more places I will add them :D"
+      "ar": "لم أُحصِ بقية المنافذ بعد؛ تُضاف عند تراكم النفور.",
+      "en": "Remaining rejects uncatalogued; appended as repulsion accumulates."
     }
   }
 };
@@ -351,12 +361,12 @@ function clickSound(){
     if(audioCtx.state === "suspended") audioCtx.resume();
     const o = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime;
     o.type = "square";
-    o.frequency.setValueAtTime(150, t);
-    o.frequency.exponentialRampToValueAtTime(45, t + .03);
-    g.gain.setValueAtTime(.03, t);
-    g.gain.exponentialRampToValueAtTime(.001, t + .035);
+    o.frequency.setValueAtTime(110, t);
+    o.frequency.exponentialRampToValueAtTime(36, t + .035);
+    g.gain.setValueAtTime(.035, t);
+    g.gain.exponentialRampToValueAtTime(.001, t + .04);
     o.connect(g); g.connect(audioCtx.destination);
-    o.start(t); o.stop(t + .04);
+    o.start(t); o.stop(t + .045);
   }catch(e){}
 }
 
