@@ -185,19 +185,14 @@
       margin-bottom: 3.5rem;
     }
 
+    /* Restored original avatar hover */
     .avatar-frame {
       position: relative;
       border: 2px solid var(--fg);
       background: #fff;
+      padding: 0;
       aspect-ratio: 1 / 1;
       overflow: hidden;
-      box-shadow: 8px 8px 0px var(--fg);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .avatar-frame:hover {
-      transform: translate(-3px, -3px);
-      box-shadow: 12px 12px 0px #525252;
     }
 
     .avatar-frame img {
@@ -206,20 +201,12 @@
       object-fit: cover;
       display: block;
       filter: grayscale(100%) contrast(165%) brightness(95%);
-      transition: filter 0.18s steps(2), transform 0.25s ease;
+      transition: filter 0.2s ease, transform 0.2s ease;
     }
 
     .avatar-frame:hover img {
-      filter: grayscale(100%) contrast(220%) invert(100%);
-      transform: scale(1.03);
-      animation: jitter 0.28s steps(3) infinite;
-    }
-
-    @keyframes jitter {
-      0% { transform: scale(1.03) translate(0, 0); }
-      33% { transform: scale(1.03) translate(-2px, 1px); }
-      66% { transform: scale(1.03) translate(2px, -1px); }
-      100% { transform: scale(1.03) translate(0, 0); }
+      filter: grayscale(100%) contrast(210%) invert(100%);
+      transform: scale(1.02);
     }
 
     .avatar-tag {
@@ -468,6 +455,70 @@
       white-space: nowrap;
     }
 
+    /* Embedded YouTube Player Box */
+    .yt-player-wrap {
+      display: none;
+      margin-top: 1rem;
+      border: 2px solid var(--fg);
+      background: #000;
+    }
+
+    .yt-player-wrap.active {
+      display: block;
+    }
+
+    .yt-player-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.45rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .yt-player-bar a,
+    .yt-player-bar button {
+      color: var(--fg);
+      background: transparent;
+      border: none;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      text-decoration: none;
+      margin-left: 0.75rem;
+    }
+
+    .yt-player-bar a:hover,
+    .yt-player-bar button:hover {
+      background: var(--fg);
+      color: var(--bg);
+      padding: 0 4px;
+    }
+
+    .yt-frame-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    .yt-frame-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      filter: grayscale(100%) contrast(115%);
+      transition: filter 0.25s ease;
+    }
+
+    .yt-frame-box:hover iframe {
+      filter: none;
+    }
+
     /* Links List */
     .links-list {
       list-style: none;
@@ -594,50 +645,62 @@
       <section id="music" class="reveal">
         <div class="section-head">
           <h2>01 // Music</h2>
-          <span id="now-playing-label">CLICK A TRACK</span>
+          <span id="now-playing-label">CLICK A TRACK TO PLAY</span>
         </div>
+
         <ul class="track-list" id="track-list">
-          <li>
+          <li data-yt-id="POcZqfP3Ja4">
             <div class="track-left">
               <span class="track-num">01</span>
-              <span>Strangers</span>
+              <span class="track-title">Strangers</span>
               <span class="eq"><i></i><i></i><i></i></span>
             </div>
             <span class="track-artist">proderics</span>
           </li>
-          <li>
+          <li data-yt-id="7ePFxuu9lik">
             <div class="track-left">
               <span class="track-num">02</span>
-              <span>Alive Inside</span>
+              <span class="track-title">Alive Inside</span>
               <span class="eq"><i></i><i></i><i></i></span>
             </div>
             <span class="track-artist">TWD: S1</span>
           </li>
-          <li>
+          <li data-yt-id="r0xTqwKMOyk">
             <div class="track-left">
               <span class="track-num">03</span>
-              <span>Not Allowed</span>
+              <span class="track-title">Not Allowed</span>
               <span class="eq"><i></i><i></i><i></i></span>
             </div>
             <span class="track-artist">TV Girl</span>
           </li>
-          <li>
+          <li data-yt-id="GwSSrwryxN0">
             <div class="track-left">
               <span class="track-num">04</span>
-              <span>Imposter Syndrome</span>
+              <span class="track-title">Imposter Syndrome</span>
               <span class="eq"><i></i><i></i><i></i></span>
             </div>
             <span class="track-artist">Sydney Gish</span>
           </li>
-          <li>
+          <li data-yt-id="_OEUrTylX1E">
             <div class="track-left">
               <span class="track-num">05</span>
-              <span>Abdo</span>
+              <span class="track-title">Abdo</span>
               <span class="eq"><i></i><i></i><i></i></span>
             </div>
             <span class="track-artist">Mashrou' Leila</span>
           </li>
         </ul>
+
+        <div class="yt-player-wrap" id="yt-player-wrap">
+          <div class="yt-player-bar">
+            <span id="yt-player-title">PLAYER // IDLE</span>
+            <div>
+              <a id="yt-open-link" href="https://www.youtube.com/" target="_blank" rel="noopener">Open YT</a>
+              <button type="button" id="yt-close-btn">[X]</button>
+            </div>
+          </div>
+          <div class="yt-frame-box" id="yt-frame-box"></div>
+        </div>
       </section>
 
       <section id="links" class="reveal">
@@ -728,21 +791,45 @@
     }
     typeLoop();
 
-    // Interactive track selection + equalizer
+    // Interactive track selection + embedded YouTube player
     const tracks = document.querySelectorAll("#track-list li");
     const nowPlayingLabel = document.getElementById("now-playing-label");
+    const playerWrap = document.getElementById("yt-player-wrap");
+    const playerTitle = document.getElementById("yt-player-title");
+    const openLink = document.getElementById("yt-open-link");
+    const frameBox = document.getElementById("yt-frame-box");
+    const closeBtn = document.getElementById("yt-close-btn");
+
+    function closePlayer() {
+      tracks.forEach((t) => t.classList.remove("playing"));
+      playerWrap.classList.remove("active");
+      frameBox.innerHTML = "";
+      nowPlayingLabel.textContent = "CLICK A TRACK TO PLAY";
+    }
+
+    closeBtn.addEventListener("click", closePlayer);
+
     tracks.forEach((track) => {
       track.addEventListener("click", () => {
         const wasPlaying = track.classList.contains("playing");
-        tracks.forEach((t) => t.classList.remove("playing"));
-        if (!wasPlaying) {
-          track.classList.add("playing");
-          const title = track.querySelector(".track-left span:nth-child(2)").textContent;
-          const artist = track.querySelector(".track-artist").textContent;
-          nowPlayingLabel.textContent = "SELECTED: " + title + " — " + artist;
-        } else {
-          nowPlayingLabel.textContent = "CLICK A TRACK";
+        if (wasPlaying) {
+          closePlayer();
+          return;
         }
+
+        tracks.forEach((t) => t.classList.remove("playing"));
+        track.classList.add("playing");
+
+        const title = track.querySelector(".track-title").textContent;
+        const artist = track.querySelector(".track-artist").textContent;
+        const ytId = track.dataset.ytId.trim();
+
+        nowPlayingLabel.textContent = "PLAYING: " + title + " — " + artist;
+        playerTitle.textContent = "NOW PLAYING // " + title + " — " + artist;
+        playerWrap.classList.add("active");
+
+        openLink.href = "https://music.youtube.com/watch?v=" + encodeURIComponent(ytId);
+        frameBox.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
       });
     });
 
