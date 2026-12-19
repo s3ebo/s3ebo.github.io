@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOID // INDEX</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --fg: #f0f0f0;
+      --dim: #737373;
+      --border: #262626;
+      --invert-bg: #f0f0f0;
+      --invert-fg: #050505;
+      --mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
+      --display: Impact, "Arial Black", "Helvetica Neue", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: var(--mono);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Raw photocopy grain & scanlines */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+      opacity: 0.85;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    /* Top bar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--fg);
+      padding-bottom: 0.75rem;
+      margin-bottom: 2.5rem;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+    }
+
+    .brand {
+      font-weight: 700;
+      color: var(--fg);
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    nav a {
+      color: var(--fg);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: all 0.15s steps(2);
+    }
+
+    nav a:hover {
+      background: var(--invert-bg);
+      color: var(--invert-fg);
+      padding: 0 4px;
+    }
+
+    /* Hero split */
+    .hero {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .avatar-frame {
+      position: relative;
+      border: 2px solid var(--fg);
+      background: #fff;
+      padding: 0;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%) contrast(165%) brightness(95%);
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+
+    .avatar-frame:hover img {
+      filter: grayscale(100%) contrast(210%) invert(100%);
+      transform: scale(1.02);
+    }
+
+    .avatar-tag {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      padding: 0.25rem 0.5rem;
+      border-top: 2px solid var(--fg);
+      display: flex;
+      justify-content: space-between;
+      text-transform: uppercase;
+    }
+
+    .hero-text h1 {
+      font-family: var(--display);
+      font-size: clamp(2.8rem, 6vw, 4.75rem);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text .subtitle {
+      font-size: 0.95rem;
+      color: var(--dim);
+      margin-bottom: 1.5rem;
+      max-width: 52ch;
+      border-left: 2px solid var(--fg);
+      padding-left: 1rem;
+    }
+
+    .status-line {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      border: 1px solid var(--fg);
+      padding: 0.3rem 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.2rem;
+      border: 2px solid var(--fg);
+      background: transparent;
+      color: var(--fg);
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      font-family: var(--mono);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn.primary,
+    .btn:hover {
+      background: var(--invert-bg);
+      color: var(--invert-fg);
+    }
+
+    .btn.primary:hover {
+      background: transparent;
+      color: var(--fg);
+    }
+
+    /* Section blocks */
+    section {
+      border-top: 2px solid var(--fg);
+      padding-top: 1.75rem;
+      margin-bottom: 3rem;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1.25rem;
+      text-transform: uppercase;
+    }
+
+    .section-head h2 {
+      font-size: 1rem;
+      letter-spacing: 0.18em;
+    }
+
+    .section-head span {
+      font-size: 0.72rem;
+      color: var(--dim);
+    }
+
+    /* Projects Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      background: #0a0a0a;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--fg);
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      font-size: 0.85rem;
+      color: #a3a3a3;
+      margin-bottom: 1.25rem;
+    }
+
+    .card a {
+      font-size: 0.75rem;
+      color: var(--fg);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      border-bottom: 1px solid var(--fg);
+      align-self: flex-start;
+    }
+
+    .card a:hover {
+      background: var(--fg);
+      color: var(--bg);
+    }
+
+    /* Signal / Links List */
+    .links-list {
+      list-style: none;
+      border: 1px solid var(--border);
+    }
+
+    .links-list li {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .links-list li:last-child {
+      border-bottom: none;
+    }
+
+    .links-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 1.1rem;
+      color: var(--fg);
+      text-decoration: none;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .links-list a:hover {
+      background: var(--invert-bg);
+      color: var(--invert-fg);
+    }
+
+    .links-list span.meta {
+      font-size: 0.75rem;
+      opacity: 0.65;
+    }
+
+    footer {
+      border-top: 2px solid var(--fg);
+      padding-top: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+      }
+      .avatar-frame {
+        max-width: 280px;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="#" class="brand">SYS.NAME // 01</a>
+      <nav>
+        <a href="#work">Work</a>
+        <a href="#about">Log</a>
+        <a href="#links">Links</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" style="border-top: none; padding-top: 0;">
+        <div class="avatar-frame">
+          <!-- Place tired.jpg in the same directory as index.html -->
+          <img src="tired.jpg" alt="Portrait" />
+          <div class="avatar-tag">
+            <span>FIG_01</span>
+            <span>TIRED.JPG</span>
+          </div>
+        </div>
+
+        <div class="hero-text">
+          <div class="status-line">STATUS: ONLINE // 2026</div>
+          <h1>YOUR NAME</h1>
+          <p class="subtitle">
+            Short, blunt description of what you do. Developer, writer, designer, or just an archive of things you build and break at 3 AM.
+          </p>
+          <div class="cta-row">
+            <a href="#links" class="btn primary">Contact / Links</a>
+            <a href="#work" class="btn">View Archive</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="work">
+        <div class="section-head">
+          <h2>01 // Selected Work</h2>
+          <span>ARCHIVE</span>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div>
+              <h3>Project Alpha</h3>
+              <p>A brief two-line summary explaining what this is, what stack it uses, and why it exists.</p>
+            </div>
+            <a href="#" target="_blank" rel="noopener">Inspect -></a>
+          </article>
+          <article class="card">
+            <div>
+              <h3>Project Beta</h3>
+              <p>Command-line utility, experimental interface, or writing piece hosted on GitHub.</p>
+            </div>
+            <a href="#" target="_blank" rel="noopener">Inspect -></a>
+          </article>
+          <article class="card">
+            <div>
+              <h3>Project Gamma</h3>
+              <p>Another entry in your catalog. Replace the text and URL with your actual repo or live link.</p>
+            </div>
+            <a href="#" target="_blank" rel="noopener">Inspect -></a>
+          </article>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="section-head">
+          <h2>02 // Manifest</h2>
+          <span>BIO</span>
+        </div>
+        <p style="font-size: 0.9rem; color: #d4d4d4; max-width: 72ch;">
+          Keep this direct. Write a few sentences about your background, tools, interests, or current obsession. No filler, no corporate jargon.
+        </p>
+      </section>
+
+      <section id="links">
+        <div class="section-head">
+          <h2>03 // Signal</h2>
+          <span>EXTERNALS</span>
+        </div>
+        <ul class="links-list">
+          <li>
+            <a href="https://github.com/" target="_blank" rel="noopener">
+              <span>GitHub</span>
+              <span class="meta">github.com/username</span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:you@example.com">
+              <span>Email</span>
+              <span class="meta">you@example.com</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" target="_blank" rel="noopener">
+              <span>X / Twitter</span>
+              <span class="meta">@username</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" target="_blank" rel="noopener">
+              <span>Discord / Other</span>
+              <span class="meta">handle</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year">2026</span> YOUR NAME</span>
+      <span>NO TRACKERS // PURE HTML</span>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
