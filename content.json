@@ -1,14 +1,317 @@
-{
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>s3eb / سعيب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050505;
+  --fg:#e6e6e2;
+  --muted:#767670;
+  --line:#2b2b28;
+  --panel:#0c0c0b;
+  --mono:"DM Mono",monospace;
+  --display:"Space Grotesk","IBM Plex Sans Arabic",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--display);overflow-x:hidden}
+::selection{background:var(--fg);color:var(--bg)}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.22;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:170px 170px;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:89;
+  background:
+    repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px),
+    radial-gradient(circle at center,transparent 42%,rgba(0,0,0,.78) 100%);
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
+.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+
+.nav{
+  height:72px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--line);gap:18px;position:sticky;top:0;
+  background:rgba(5,5,5,.94);z-index:50;
+}
+.logo{font:700 1.15rem var(--mono);display:flex;align-items:center;gap:9px}
+.logo::before{content:"";width:8px;height:8px;background:var(--fg);animation:pulse 2.2s steps(1) infinite}
+@keyframes pulse{50%{opacity:.1}}
+.nav-mid{display:flex;gap:22px;font:400 .72rem var(--mono);text-transform:uppercase;color:var(--muted)}
+.nav-mid a:hover{color:var(--fg);text-decoration:line-through}
+.nav-right{display:flex;gap:8px}
+.nav-btn{border:1px solid var(--line);background:transparent;padding:7px 11px;font:400 .68rem var(--mono);color:var(--muted)}
+.nav-btn:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+
+.hero{
+  min-height:640px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;
+  gap:5vw;padding:56px 0 68px;border-bottom:1px solid var(--line);
+}
+.eyebrow{font:400 .7rem var(--mono);color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(3.8rem,8.5vw,7.6rem);line-height:.88;letter-spacing:-.06em;margin:22px 0 16px;font-weight:700}
+h1 span{display:block;color:transparent;-webkit-text-stroke:1px var(--fg);font-size:.55em;margin-top:8px;letter-spacing:0}
+.hero-meta{display:flex;gap:12px;align-items:center;font:400 .75rem var(--mono);color:var(--muted)}
+.intro{max-width:500px;font:400 .96rem/1.9 var(--mono);margin:24px 0 26px;color:#c2c2bc}
+.bubbles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.bubble{
+  border:1px dashed var(--line);background:var(--panel);padding:6px 11px;
+  font:400 .72rem var(--mono);color:var(--muted);
+}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.button{
+  display:inline-flex;align-items:center;gap:12px;padding:12px 17px;
+  background:var(--fg);color:var(--bg);border:1px solid var(--fg);
+  font:500 .72rem var(--mono);text-transform:uppercase;
+}
+.button:hover{background:transparent;color:var(--fg)}
+.button.secondary{background:transparent;color:var(--fg);border-color:var(--line)}
+.button.secondary:hover{border-color:var(--fg)}
+
+.hero-art{display:flex;justify-content:center}
+.avatar-frame{
+  width:min(360px,100%);background:#000;border:1px solid var(--fg);padding:10px;
+  box-shadow:10px 10px 0 #181816,11px 11px 0 var(--line);margin:0;
+}
+.avatar-frame img{
+  width:100%;aspect-ratio:1/1;object-fit:cover;display:block;
+  filter:grayscale(100%) contrast(1.45) brightness(.92);
+}
+.avatar-fallback{
+  display:none;aspect-ratio:1/1;place-items:center;border:1px solid var(--line);
+  font:400 .75rem var(--mono);color:var(--muted);text-align:center;padding:16px;
+}
+.avatar-frame.missing img{display:none}
+.avatar-frame.missing .avatar-fallback{display:grid}
+.avatar-caption{
+  display:flex;justify-content:space-between;gap:10px;
+  font:400 .66rem var(--mono);color:var(--muted);
+  border-top:1px solid var(--line);padding-top:10px;margin-top:10px;
+}
+
+.section{padding:84px 0 20px}
+.section-top{
+  display:grid;grid-template-columns:96px 1fr auto;align-items:end;gap:20px;
+  border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px;
+}
+.section-index{font:400 .72rem var(--mono);color:var(--muted)}
+.section-title{font-size:clamp(2.2rem,4.5vw,3.6rem);line-height:.95;letter-spacing:-.05em;margin:0;text-transform:uppercase}
+.section-desc{max-width:280px;color:var(--muted);font:400 .74rem/1.6 var(--mono);margin:0;text-align:end}
+
+.setup-grid,.places-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.data-card,.place{background:var(--panel);border:1px solid var(--line);padding:24px}
+.card-kicker,.place-label{
+  display:flex;justify-content:space-between;font:400 .66rem var(--mono);
+  color:var(--muted);text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px;
+}
+.card-title,.place h3{font-size:1.3rem;margin:0 0 16px;letter-spacing:-.03em}
+.tags,.place-list{display:flex;flex-wrap:wrap;gap:8px}
+.tag,.place-chip{border:1px solid var(--line);padding:7px 11px;font:400 .73rem var(--mono);background:var(--bg);color:#d2d2cc}
+.place.nope .place-chip{color:var(--muted);text-decoration:line-through}
+.place-note{margin:16px 0 0;font:400 .74rem/1.7 var(--mono);color:var(--muted)}
+
+.music{margin-top:14px;background:var(--panel);border:1px solid var(--line);padding:24px}
+.music-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}
+.music-head h3{margin:0;font:500 .88rem var(--mono);text-transform:uppercase}
+.music-head span{font:400 .66rem var(--mono);color:var(--muted)}
+.track{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:16px 0}
+.track:last-of-type{border-bottom:0}
+.track-num,.track-artist{font:400 .7rem var(--mono);color:var(--muted)}
+.track-name{font-weight:500}
+.play{border:1px solid var(--line);background:transparent;padding:7px 12px;font:400 .68rem var(--mono)}
+.play:hover,.play.playing{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.player{display:none;aspect-ratio:16/9;max-width:580px;margin:10px 0 8px 58px;border:1px solid var(--line)}
+.player.active{display:block}
+.player iframe{width:100%;height:100%;border:0;filter:grayscale(100%) contrast(1.2)}
+
+.contact-section{padding-bottom:92px}
+.contact-panel{
+  border:1px solid var(--fg);background:#090908;padding:clamp(28px,5vw,50px);
+  display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;
+}
+.contact-panel h2{font-size:clamp(2.8rem,6vw,5rem);line-height:.88;letter-spacing:-.06em;margin:14px 0 0;text-transform:uppercase}
+.contact-links{display:flex;flex-direction:column;gap:8px}
+.contact-link{
+  background:var(--bg);border:1px solid var(--line);padding:13px 16px;min-width:250px;
+  display:flex;justify-content:space-between;gap:20px;font:400 .72rem var(--mono);
+}
+.contact-link:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+
+.footer{
+  border-top:1px solid var(--line);padding:20px 0 32px;display:flex;justify-content:space-between;
+  gap:16px;font:400 .64rem var(--mono);color:var(--muted);text-transform:uppercase;
+}
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translate(-50%,16px);
+  background:var(--fg);color:var(--bg);padding:9px 15px;font:500 .7rem var(--mono);
+  opacity:0;pointer-events:none;transition:.15s;z-index:120;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+[dir="rtl"] body{font-family:"IBM Plex Sans Arabic",var(--display)}
+[dir="rtl"] .player{margin:10px 58px 8px 0}
+@media(max-width:820px){
+  .wrap{width:min(100% - 32px,1160px)}
+  .nav{height:auto;flex-wrap:wrap;padding:12px 0}
+  .nav-mid{order:3;width:100%;justify-content:space-between;gap:10px;padding-top:8px}
+  .hero{grid-template-columns:1fr;min-height:auto;padding:44px 0 56px}
+  .hero-art{order:-1}
+  .section-top{grid-template-columns:60px 1fr}
+  .section-desc{grid-column:2;text-align:start;max-width:none}
+  .contact-panel{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .setup-grid,.places-grid{grid-template-columns:1fr}
+  .player{margin-left:0;margin-right:0}
+  .contact-link{min-width:0}
+  .footer{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header class="wrap nav">
+  <a class="logo" href="#top" id="brandName">s3eb / سعيب</a>
+  <nav class="nav-mid" aria-label="Main navigation">
+    <a href="#top" data-en="INDEX" data-ar="الرئيسية">INDEX</a>
+    <a href="#setup" data-en="SYSTEM" data-ar="النظام">SYSTEM</a>
+    <a href="#places" data-en="LOG" data-ar="السجل">LOG</a>
+    <a href="#contact" data-en="CONTACT" data-ar="تواصل">CONTACT</a>
+  </nav>
+  <div class="nav-right">
+    <button class="nav-btn" id="soundToggle">SFX: ON</button>
+    <button class="nav-btn" id="langToggle">عربي</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div class="hero-copy">
+      <div class="eyebrow" id="statusText">II like my website yummy</div>
+      <h1 id="heroHeading">s3eb<span>/ سعيب</span></h1>
+      <div class="hero-meta">
+        <span id="handleText">@imma_kitty</span>
+        <span>•</span>
+        <span data-en="ACTIVE" data-ar="نشط">ACTIVE</span>
+      </div>
+      <p class="intro" id="bioText"></p>
+      <div class="bubbles" id="bubbles"></div>
+      <div class="hero-actions">
+        <a class="button" href="#contact"><span data-en="CHANNELS" data-ar="القنوات">CHANNELS</span><b>↗</b></a>
+        <a class="button secondary" href="#setup"><span data-en="SYSTEM" data-ar="النظام">SYSTEM</span><b>↓</b></a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <figure class="avatar-frame" id="avatarFrame">
+        <img id="avatarImg" src="kitty.png" alt="s3eb avatar">
+        <div class="avatar-fallback" id="avatarFallback">kitty.png NOT FOUND</div>
+        <figcaption class="avatar-caption">
+          <span>kitty.png</span>
+          <span id="captionStatus">II like my website yummy</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap section" id="setup">
+    <div class="section-top">
+      <div class="section-index">01 / 03</div>
+      <h2 class="section-title" data-en="SYSTEM" data-ar="النظام">SYSTEM</h2>
+      <p class="section-desc" data-en="CachyOS / Niri / CLI" data-ar="كاشي أو إس / نيري / طرفية">CachyOS / Niri / CLI</p>
+    </div>
+    <div class="setup-grid">
+      <article class="data-card">
+        <div class="card-kicker"><span data-en="ENVIRONMENT" data-ar="البيئة">ENVIRONMENT</span><span>01</span></div>
+        <h3 class="card-title" data-en="OS & Compositor" data-ar="النظام والواجهة">OS & Compositor</h3>
+        <div class="tags" id="envTags"></div>
+      </article>
+      <article class="data-card">
+        <div class="card-kicker"><span data-en="CLI TOOLS" data-ar="أدوات الطرفية">CLI TOOLS</span><span>02</span></div>
+        <h3 class="card-title" data-en="Utilities" data-ar="الأدوات">Utilities</h3>
+        <div class="tags" id="cliTags"></div>
+      </article>
+    </div>
+
+    <div class="music">
+      <div class="music-head">
+        <h3 data-en="AUDIO ROTATION" data-ar="الملفات الصوتية">AUDIO ROTATION</h3>
+        <span id="trackCount">2 FILES</span>
+      </div>
+      <div id="trackList"></div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="places">
+    <div class="section-top">
+      <div class="section-index">02 / 03</div>
+      <h2 class="section-title" data-en="LOG" data-ar="السجل">LOG</h2>
+      <p class="section-desc" data-en="Love / Hate" data-ar="أحب / أكره">Love / Hate</p>
+    </div>
+    <div class="places-grid">
+      <article class="place love">
+        <div class="place-label"><span data-en="LOVE" data-ar="أحب">LOVE</span><span>+</span></div>
+        <h3 data-en="Love" data-ar="أحب">Love</h3>
+        <div class="place-list" id="loveList"></div>
+      </article>
+      <article class="place nope">
+        <div class="place-label"><span data-en="HATE" data-ar="أكره">HATE</span><span>−</span></div>
+        <h3 data-en="Hate" data-ar="أكره">Hate</h3>
+        <div class="place-list" id="hateList"></div>
+        <p class="place-note" id="hateNote"></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section contact-section" id="contact">
+    <div class="section-top">
+      <div class="section-index">03 / 03</div>
+      <h2 class="section-title" data-en="CONTACT" data-ar="تواصل">CONTACT</h2>
+      <p class="section-desc" data-en="Direct links" data-ar="روابط مباشرة">Direct links</p>
+    </div>
+    <div class="contact-panel">
+      <div>
+        <div class="eyebrow" data-en="OPEN" data-ar="مفتوح">OPEN</div>
+        <h2 data-en="FIND ME." data-ar="تجدني هنا.">FIND ME.</h2>
+      </div>
+      <div class="contact-links">
+        <a class="contact-link" id="discordLink" href="#" target="_blank" rel="noopener noreferrer">
+          <span>DISCORD / imma_kitty</span><b>↗</b>
+        </a>
+        <button class="contact-link" id="discordCopy" type="button">
+          <span data-en="COPY HANDLE" data-ar="نسخ المعرف">COPY HANDLE</span><b>#</b>
+        </button>
+        <a class="contact-link" id="youtubeLink" href="#" target="_blank" rel="noopener noreferrer">
+          <span>YOUTUBE / @imma_kitty</span><b>↗</b>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <span>s3eb / سعيب</span>
+  <span>@imma_kitty</span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const PROFILE = {
   "identity": {
     "name": "s3eb / سعيب",
     "handle": "imma_kitty",
     "discordUrl": "https://discord.com/users/imma_kitty",
     "youtubeUrl": "https://youtube.com/@imma_kitty",
     "avatarSrc": "kitty.png",
-    "status": {
-      "ar": "احب موقعي يمي",
-      "en": "II like my website yummy"
-    },
+    "status": { "ar": "احب موقعي يمي", "en": "II like my website yummy" },
     "bio": {
       "ar": "مستخدم إنترنت، مبرمج وتقني مهتم بلينكس، وyapper كبير. أحب العربية ولهجاتها، أتابع يوتيوب يومياً منذ الصغر، وأحب التفاعل مع الناس.",
       "en": "Internet dweller, programmer & Linux nerd, and a certified yapper. Into Arabic & its dialects, daily YouTube since childhood, and chatting with people."
@@ -23,30 +326,126 @@
     "wm": "Niri",
     "cliTools": ["yt-dlp", "ffmpeg", "imagemagick"],
     "songs": [
-      {
-        "title": "strangers",
-        "artist": "proderics, melodybloom",
-        "youtubeId": "_bMtarOplP0"
-      },
-      {
-        "title": "Alive Inside",
-        "artist": "TWD: S1 OST",
-        "youtubeId": "7ePFxuu9lik"
-      }
+      { "title": "strangers", "artist": "proderics, melodybloom", "youtubeId": "_bMtarOplP0" },
+      { "title": "Alive Inside", "artist": "TWD: S1 OST", "youtubeId": "7ePFxuu9lik" }
     ]
   },
   "places": {
-    "love": {
-      "ar": ["ديسكورد", "ريديت", "يوتيوب", "روبلوكس"],
-      "en": ["Discord", "Reddit", "YouTube", "Roblox"]
-    },
-    "hate": {
-      "ar": ["ويندوز", "كروم"],
-      "en": ["Windows", "Chrome"]
-    },
+    "love": { "ar": ["ديسكورد", "ريديت", "يوتيوب", "روبلوكس"], "en": ["Discord", "Reddit", "YouTube", "Roblox"] },
+    "hate": { "ar": ["ويندوز", "كروم"], "en": ["Windows", "Chrome"] },
     "hateNote": {
       "ar": "صراحةً مدري وش أكره زيادة، لما أكره أماكن أكثر بكتبها :D",
       "en": "Honestly not sure what else I hate yet, once I hate more places I will add them :D"
     }
   }
+};
+
+let lang = "en", soundOn = true, audioCtx;
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+function clickSound(){
+  if(!soundOn) return;
+  try{
+    audioCtx ||= new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime;
+    o.type = "square";
+    o.frequency.setValueAtTime(150, t);
+    o.frequency.exponentialRampToValueAtTime(45, t + .03);
+    g.gain.setValueAtTime(.03, t);
+    g.gain.exponentialRampToValueAtTime(.001, t + .035);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(t); o.stop(t + .04);
+  }catch(e){}
 }
+
+function toast(msg){
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t.timer);
+  t.timer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+function renderTracks(){
+  const list = $("#trackList");
+  list.innerHTML = "";
+  PROFILE.setup.songs.forEach((song, i) => {
+    const row = document.createElement("div");
+    row.className = "track";
+    row.innerHTML = `
+      <div class="track-num">0${i + 1}</div>
+      <div><div class="track-name">${song.title}</div><div class="track-artist">${song.artist}</div></div>
+      <button class="play" type="button" data-video="${song.youtubeId}">${lang === "en" ? "PLAY" : "تشغيل"}</button>
+    `;
+    const player = document.createElement("div");
+    player.className = "player";
+    list.append(row, player);
+  });
+  $$(".play").forEach(btn => btn.addEventListener("click", () => {
+    clickSound();
+    const player = btn.parentElement.nextElementSibling;
+    const opening = !player.classList.contains("active");
+    $$(".player").forEach(p => { p.classList.remove("active"); p.innerHTML = ""; });
+    $$(".play").forEach(b => { b.classList.remove("playing"); b.textContent = lang === "en" ? "PLAY" : "تشغيل"; });
+    if(opening){
+      player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${btn.dataset.video}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+      player.classList.add("active");
+      btn.classList.add("playing");
+      btn.textContent = lang === "en" ? "CLOSE ×" : "إغلاق ×";
+    }
+  }));
+}
+
+function renderData(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  $$("[data-en]").forEach(el => { if(el.dataset[lang] !== undefined) el.textContent = el.dataset[lang]; });
+
+  $("#bioText").textContent = PROFILE.identity.bio[lang];
+  $("#statusText").textContent = PROFILE.identity.status[lang];
+  $("#captionStatus").textContent = PROFILE.identity.status[lang];
+  $("#handleText").textContent = "@" + PROFILE.identity.handle;
+  $("#discordLink").href = PROFILE.identity.discordUrl;
+  $("#youtubeLink").href = PROFILE.identity.youtubeUrl;
+
+  $("#bubbles").innerHTML = PROFILE.identity.meowBubbles[lang]
+    .map(b => `<span class="bubble">${b.trim()}</span>`).join("");
+
+  $("#envTags").innerHTML = [PROFILE.setup.distro, PROFILE.setup.wm, "Wayland"]
+    .map(x => `<span class="tag">${x}</span>`).join("");
+  $("#cliTags").innerHTML = PROFILE.setup.cliTools
+    .map(x => `<span class="tag">${x}</span>`).join("");
+
+  $("#loveList").innerHTML = PROFILE.places.love[lang]
+    .map(x => `<span class="place-chip">${x}</span>`).join("");
+  $("#hateList").innerHTML = PROFILE.places.hate[lang]
+    .map(x => `<span class="place-chip">${x}</span>`).join("");
+  $("#hateNote").textContent = PROFILE.places.hateNote[lang];
+  $("#trackCount").textContent = lang === "en" ? `${PROFILE.setup.songs.length} FILES` : `${PROFILE.setup.songs.length} ملفات`;
+  $("#langToggle").textContent = lang === "en" ? "عربي" : "EN";
+}
+
+const img = $("#avatarImg");
+img.src = PROFILE.identity.avatarSrc;
+img.addEventListener("error", () => $("#avatarFrame").classList.add("missing"));
+
+$("#langToggle").addEventListener("click", () => { lang = lang === "en" ? "ar" : "en"; renderData(); renderTracks(); clickSound(); });
+$("#soundToggle").addEventListener("click", () => {
+  soundOn = !soundOn;
+  $("#soundToggle").textContent = soundOn ? "SFX: ON" : "SFX: OFF";
+  toast(soundOn ? "SFX ON" : "SFX OFF");
+});
+$("#discordCopy").addEventListener("click", async () => {
+  clickSound();
+  try{ await navigator.clipboard.writeText(PROFILE.identity.handle); }catch(e){}
+  toast(lang === "en" ? `COPIED: ${PROFILE.identity.handle}` : `نُسخ: ${PROFILE.identity.handle}`);
+});
+$$("a").forEach(a => a.addEventListener("click", clickSound));
+
+renderData();
+renderTracks();
+</script>
+</body>
+</html>
